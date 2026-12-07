@@ -1,0 +1,106 @@
+{
+  "name": "deskboard",
+  "version": "1.3.2",
+  "description": "DeskBoard — 贴在桌面上的白板小组件：拖文件、截图取字、剪贴板历史，Electron + Windows",
+  "main": "main.js",
+  "author": {
+    "name": "215-sys",
+    "url": "https://github.com/215-sys"
+  },
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "tessdata": "node tools/fetch-tessdata.js",
+    "dist": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.local.deskboard",
+    "productName": "DeskBoard",
+    "directories": {
+      "output": "dist"
+    },
+    "electronLanguages": [
+      "zh-CN",
+      "zh-TW",
+      "en-US",
+      "en-GB",
+      "ja",
+      "ko",
+      "de",
+      "fr",
+      "es",
+      "pt-BR",
+      "ru",
+      "it",
+      "ar",
+      "id",
+      "vi",
+      "th",
+      "tr",
+      "nl",
+      "pl"
+    ],
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*",
+      "tessdata/**/*",
+      "package.json",
+      "node_modules/**/*",
+      "!node_modules/@tesseract.js-data/**/*",
+      "!node_modules/zlibjs/**/*",
+      "!node_modules/tesseract.js/dist/**/*",
+      "!node_modules/tesseract.js/docs/**/*",
+      "!node_modules/tesseract.js/scripts/**/*",
+      "!node_modules/tesseract.js-core/*-lstm.js",
+      "!node_modules/tesseract.js-core/*-lstm.wasm",
+      "!node_modules/tesseract.js-core/*.wasm.js",
+      "!node_modules/**/*.map",
+      "!node_modules/**/README*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "portable": {
+      "artifactName": "DeskBoard.exe"
+    },
+    "afterPack": "tools/afterPack.js",
+    "compression": "maximum",
+    "asarUnpack": [
+      "node_modules/**/*",
+      "tessdata/**/*"
+    ]
+  },
+  "devDependencies": {
+    "@tesseract.js-data/chi_sim": "^1.0.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "tesseract.js": "^7.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/215-sys/deskboard.git"
+  },
+  "homepage": "https://github.com/215-sys/deskboard",
+  "keywords": [
+    "electron",
+    "whiteboard",
+    "desktop-widget",
+    "ocr",
+    "tesseract",
+    "clipboard",
+    "windows"
+  ]
+}

@@ -1,0 +1,15 @@
+# 依赖与构建产物
+node_modules/
+dist/
+*.log
+
+# 运行时数据（白板内容、截图、剪贴板、日志都在这里，属于本地私有数据）
+data/
+
+# OCR 语言包体积较大，用 npm run tessdata 从依赖里取
+tessdata/*.traineddata.gz
+
+# 开发期的临时截图 / 调试输出
+.shots/
+.devuserdata/
+*.tmp

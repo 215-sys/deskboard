@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' file: data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>DeskBoard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="light">
+  <div class="shell" id="shell">
+    <header class="head">
+      <div class="dragstrip">
+        <span class="brand"><i class="dot"></i>DeskBoard</span>
+        <span class="dragspace"></span>
+        <button class="ghost pin" id="btnTop" title="置顶：始终显示在其他窗口之上">
+          <span class="pinico" id="pinIco">
+            <svg viewBox="0 0 16 16" width="13" height="13"><path d="M9.6 1.9l4.5 4.5-2.2.6-2.7 2.7.3 2.4-1 1-2.3-2.3-3.4 3.4-.7-.7 3.4-3.4L3.2 7.9l1-1 2.4.3L9.3 4.5z" stroke="currentColor" stroke-width="1.15" fill="none" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+        <button class="ghost" id="btnMin" title="收起窗口">
+          <svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 8h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+        </button>
+      </div>
+
+      <div class="row1">
+        <div class="tabs" id="tabs"></div>
+        <button class="ico" id="btnNewBoard" title="新建白板">
+          <svg viewBox="0 0 16 16" width="15" height="15"><path d="M8 3.5v9M3.5 8h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+        </button>
+      </div>
+
+      <div class="row2">
+        <label class="search" id="searchWrap">
+          <svg viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.2" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10.2 10.2L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input id="search" type="text" placeholder="搜索文本 / 文件 / 路径" spellcheck="false" autocomplete="off" />
+          <button class="clear" id="btnClearSearch" title="清除">&times;</button>
+        </label>
+        <div class="seg" id="viewSeg">
+          <button data-view="board" class="on" title="白板视图">
+            <svg viewBox="0 0 16 16" width="14" height="14"><rect x="2.5" y="2.5" width="5" height="6" rx="1.4" stroke="currentColor" stroke-width="1.3" fill="none"/><rect x="8.5" y="2.5" width="5" height="3.4" rx="1.2" stroke="currentColor" stroke-width="1.3" fill="none"/><rect x="2.5" y="10.5" width="5" height="3" rx="1.2" stroke="currentColor" stroke-width="1.3" fill="none"/><rect x="8.5" y="7.9" width="5" height="5.6" rx="1.4" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+          </button>
+          <button data-view="list" title="列表视图">
+            <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 4.5h10M3 8h10M3 11.5h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+          </button>
+        </div>
+        <button class="ico" id="btnTidy" title="一键整理">
+          <svg viewBox="0 0 16 16" width="15" height="15"><rect x="2.4" y="2.4" width="4.4" height="4.4" rx="1.2" stroke="currentColor" stroke-width="1.3" fill="none"/><rect x="9.2" y="2.4" width="4.4" height="4.4" rx="1.2" stroke="currentColor" stroke-width="1.3" fill="none"/><rect x="2.4" y="9.2" width="4.4" height="4.4" rx="1.2" stroke="currentColor" stroke-width="1.3" fill="none"/><rect x="9.2" y="9.2" width="4.4" height="4.4" rx="1.2" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+        </button>
+        <button class="ico" id="btnClip" title="剪贴板历史">
+          <svg viewBox="0 0 16 16" width="15" height="15"><rect x="3.5" y="3" width="9" height="10.5" rx="1.6" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M6 2.2h4v2H6z" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M5.8 7.4h4.4M5.8 10h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="ico" id="btnSet" title="设置">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="body" id="body">
+      <div class="canvas" id="canvas"><div class="stage" id="stage"></div></div>
+      <div class="listview hidden" id="listView"></div>
+      <div class="empty" id="empty">
+        <div class="empty-art">
+          <svg viewBox="0 0 64 48" width="96" height="72"><rect x="4" y="6" width="24" height="36" rx="5" stroke="currentColor" stroke-width="1.4" fill="none" opacity=".55"/><rect x="34" y="6" width="26" height="16" rx="5" stroke="currentColor" stroke-width="1.4" fill="none" opacity=".4"/><rect x="34" y="28" width="26" height="14" rx="5" stroke="currentColor" stroke-width="1.4" fill="none" opacity=".28"/></svg>
+        </div>
+        <p class="empty-title">这块白板还是空的</p>
+        <p class="empty-sub">右键空白处新建 · 把文件直接拖进来 · <kbd>Ctrl</kbd>+<kbd>V</kbd> 粘图</p>
+      </div>
+    </main>
+
+    <aside class="panel hidden" id="panelClip">
+      <div class="panel-head">
+        <strong>剪贴板历史</strong>
+        <span class="panel-sub" id="clipCount"></span>
+        <button class="ghost" id="btnClearClip" title="清空历史">清空</button>
+        <button class="ghost" id="btnCloseClip" title="关闭">&times;</button>
+      </div>
+      <div class="panel-body" id="clipList"></div>
+      <div class="panel-foot">点击复制 · 拖到白板或点「固定」变成文本块</div>
+    </aside>
+
+    <aside class="panel hidden" id="panelText">
+      <div class="panel-head">
+        <strong id="textTitle">识别结果</strong>
+        <span class="panel-sub" id="textMeta"></span>
+        <button class="ghost" id="btnTextTranslate" title="翻译这段文字">翻译</button>
+        <button class="ghost" id="btnTextCopy" title="复制全文">复制</button>
+        <button class="ghost" id="btnTextClose" title="关闭">&times;</button>
+      </div>
+      <div class="panel-body txtbody">
+        <textarea id="textArea" spellcheck="false" placeholder="识别出的文字会出现在这里"></textarea>
+        <div id="textAltWrap" class="hidden">
+          <div class="altlabel">译文 <span id="textAltLang"></span></div>
+          <textarea id="textAlt" spellcheck="false"></textarea>
+        </div>
+        <div class="txterr hidden" id="textErr"></div>
+      </div>
+      <div class="panel-foot txtfoot">
+        <button class="linkbtn" id="btnTextToBlock">存为文本块</button>
+        <span id="textHint">文字可直接编辑</span>
+      </div>
+    </aside>
+
+    <aside class="panel hidden" id="panelSet">
+      <div class="panel-head">
+        <strong>设置</strong>
+        <button class="ghost" id="btnCloseSet" title="关闭">&times;</button>
+      </div>
+      <div class="panel-body">
+        <section class="sec">
+          <h4>呼出</h4>
+          <div class="line">
+            <span>呼出快捷键</span>
+            <button class="kbd-btn" id="scMain">Ctrl+Alt+B</button>
+          </div>
+          <div class="line">
+            <span>截图快捷键</span>
+            <button class="kbd-btn" id="scShot">Ctrl+Alt+S</button>
+          </div>
+          <div class="line">
+            <span>开机自动启动</span>
+            <button class="sw" id="swAuto" data-on="0"><i></i></button>
+          </div>
+          <p class="note">默认常驻在桌面上；若在下面选「顶部自动收起」，点右上角「收起」就变成往屏幕上方滑走，扫一下屏幕顶端即可唤回。</p>
+        </section>
+
+        <section class="sec">
+          <h4>剪贴板</h4>
+          <div class="line">
+            <span>后台记录剪贴板</span>
+            <button class="sw" id="swClip" data-on="1"><i></i></button>
+          </div>
+          <div class="line">
+            <span>保留条数</span>
+            <select id="selClipMax">
+              <option value="15">15</option>
+              <option value="30">30</option>
+              <option value="60">60</option>
+              <option value="120">120</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="sec">
+          <h4>外观</h4>
+          <div class="line">
+            <span>明暗</span>
+            <div class="seg small" id="themeSeg">
+              <button data-theme="system" class="on">跟随系统</button>
+              <button data-theme="light">浅色</button>
+              <button data-theme="dark">深色</button>
+            </div>
+          </div>
+          <div class="line top">
+            <span>配色</span>
+            <div class="palettes" id="palettePick"></div>
+          </div>
+          <div class="line">
+            <span>半透明 <em>透出桌面</em></span>
+            <button class="sw" id="swGlass" data-on="0"><i></i></button>
+          </div>
+          <div class="line range off" id="glassRow">
+            <span>透明度</span>
+            <input type="range" id="rgGlass" min="45" max="95" step="1" value="72" />
+            <em id="glassVal">72%</em>
+          </div>
+        </section>
+
+        <section class="sec">
+          <h4>停靠</h4>
+          <div class="line">
+            <span>窗口怎么放着</span>
+            <div class="seg small" id="dockSeg">
+              <button data-dock="normal" class="on">常驻桌面</button>
+              <button data-dock="top">顶部自动收起</button>
+            </div>
+          </div>
+          <p class="note" id="dockNote">选「顶部自动收起」后，窗口会吸在屏幕顶端，鼠标离开一会儿就向上滑走只留一条细边，把鼠标扫到屏幕上边缘又滑下来（老版 QQ 那种手感）。</p>
+        </section>
+
+        <section class="sec">
+          <h4>置顶</h4>
+          <div class="line">
+            <span>始终显示在最前</span>
+            <button class="sw" id="swTop" data-on="1"><i></i></button>
+          </div>
+          <div class="line">
+            <span>置顶图标</span>
+            <span class="pinrow">
+              <span class="pinpreview" id="pinPreview"></span>
+              <button class="linkbtn" id="btnPinPick">换图标</button>
+              <button class="linkbtn" id="btnPinReset">默认</button>
+            </span>
+          </div>
+        </section>
+
+        <section class="sec">
+          <h4>文字识别与翻译</h4>
+          <div class="line">
+            <span>翻译通道</span>
+            <select id="selTrans">
+              <option value="none">未配置</option>
+              <option value="baidu">百度翻译（免费额度）</option>
+              <option value="openai">大模型接口（OpenAI 兼容）</option>
+              <option value="mymemory">MyMemory（免密钥）</option>
+            </select>
+          </div>
+          <div class="line">
+            <span>翻译成</span>
+            <select id="selTransTo">
+              <option value="zh">简体中文</option>
+              <option value="en">英文</option>
+              <option value="ja">日文</option>
+              <option value="ko">韩文</option>
+              <option value="fr">法文</option>
+              <option value="de">德文</option>
+            </select>
+          </div>
+          <div class="cfg" id="cfgBaidu">
+            <div class="line"><span>APPID</span><input class="inp" id="inBaiduId" placeholder="百度翻译开放平台 APPID" spellcheck="false" /></div>
+            <div class="line"><span>密钥</span><input class="inp" id="inBaiduKey" type="password" placeholder="密钥" spellcheck="false" /></div>
+          </div>
+          <div class="cfg" id="cfgLlm">
+            <div class="line"><span>接口地址</span><input class="inp" id="inLlmUrl" placeholder="https://api.deepseek.com/v1" spellcheck="false" /></div>
+            <div class="line"><span>模型</span><input class="inp" id="inLlmModel" placeholder="deepseek-chat" spellcheck="false" /></div>
+            <div class="line"><span>密钥</span><input class="inp" id="inLlmKey" type="password" placeholder="sk-..." spellcheck="false" /></div>
+          </div>
+          <div class="line"><span>通道自检</span><button class="linkbtn" id="btnTransTest">翻译一句试试</button></div>
+          <p class="note" id="transNote">识别文字完全离线，不联网；翻译需要联网。<br />免密钥通道实测均不稳定，建议配百度翻译或大模型接口。</p>
+        </section>
+
+        <section class="sec">
+          <h4>数据</h4>
+          <div class="line"><span>数据目录</span><button class="linkbtn" id="btnDataDir">打开</button></div>
+          <div class="line"><span>手动备份</span><button class="linkbtn" id="btnBackup">备份一份</button></div>
+          <div class="line"><span>导出 / 导入</span><span><button class="linkbtn" id="btnExport">导出</button><button class="linkbtn" id="btnImport">导入</button></span></div>
+          <div class="line"><span>清空当前白板</span><button class="linkbtn danger" id="btnClearBoard">清空</button></div>
+        </section>
+
+        <section class="sec about">
+          <div class="line"><span>版本</span><em id="verText">-</em></div>
+          <div class="line"><span>Quit</span><button class="linkbtn danger" id="btnQuit">退出程序</button></div>
+        </section>
+
+        <section class="sec paysec">
+          <h4>支持开发者</h4>
+          <div class="line">
+            <span>如果这个小工具帮到了你</span>
+            <button class="linkbtn" id="btnPay">收款码</button>
+          </div>
+          <div class="paybox hidden" id="payBox">
+            <div class="paygrid">
+              <figure class="paycard">
+                <figcaption>
+                  <span class="payico"><img src="../assets/pay/icon-alipay.png" alt="" /></span>
+                  <span class="payname">支付宝<em>Alipay</em></span>
+                </figcaption>
+                <img class="payqr" src="../assets/pay/alipay.png" alt="支付宝收款码" draggable="false" />
+              </figure>
+              <figure class="paycard">
+                <figcaption>
+                  <span class="payico"><img src="../assets/pay/icon-wechat.png" alt="" /></span>
+                  <span class="payname">微信支付<em>WeChat Pay</em></span>
+                </figcaption>
+                <img class="payqr" src="../assets/pay/wechat.png" alt="微信支付收款码" draggable="false" />
+              </figure>
+            </div>
+            <p class="note">扫码即可，金额随意。你的支持是继续优化的动力。</p>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <footer class="foot">
+      <span id="hintText">双击打开文件 / 图片 · 右键空白处新建 · 拖入文件</span>
+      <span id="statText"></span>
+    </footer>
+
+    <button class="fab" id="btnShot" title="框选截图（可存为图片块 / 提取文字 / 提取并翻译）">
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V4.7A1.7 1.7 0 0 1 4.7 3H7M13 3h2.3A1.7 1.7 0 0 1 17 4.7V7M17 13v2.3a1.7 1.7 0 0 1-1.7 1.7H13M7 17H4.7A1.7 1.7 0 0 1 3 15.3V13"/><circle cx="10" cy="10" r="2.7"/></svg>
+    </button>
+
+    <div class="toast" id="toast"></div>
+    <div class="ctx hidden" id="ctx"></div>
+    <div class="preview hidden" id="preview"><img alt="" /></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
