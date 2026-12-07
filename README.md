@@ -1,5 +1,10 @@
 # DeskBoard
 
+[![Release](https://img.shields.io/github/v/release/215-sys/deskboard?label=release&color=2f81f7)](https://github.com/215-sys/deskboard/releases/latest)
+[![Download](https://img.shields.io/badge/download-DeskBoard.exe-2ea44f)](https://github.com/215-sys/deskboard/releases/latest)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078d4)](https://github.com/215-sys/deskboard/releases/latest)
+[![License](https://img.shields.io/badge/license-MIT-yellow)](./LICENSE)
+
 > 一块贴在桌面上的白板：随手扔笔记、图片、文件夹，截图取字，剪贴板历史。Electron 写的 Windows 桌面小组件，单文件免安装。
 
 ![DeskBoard 白板界面](./docs/screenshots/board-light.png)
@@ -51,9 +56,19 @@ DeskBoard 把这些动作压成**一次拖拽**：文件、文件夹、图片、
 
 ![设置面板](./docs/screenshots/settings.png)
 
+## 下载
+
+不想折腾编译的话，直接下打包好的单文件版本：
+
+**[⬇ 下载 DeskBoard.exe](https://github.com/215-sys/deskboard/releases/latest)** — 约 125MB，Windows 10/11 x64，免安装。
+
+双击就能用，不需要装 Node.js。数据存在 exe 同级的 `data/` 里，整个文件夹删掉即为干净卸载。
+
+> 首次运行如果弹出「Windows 已保护你的电脑」，点「更多信息」→「仍要运行」即可 —— exe 没有做代码签名，不是文件有问题。
+
 ## 快速开始
 
-要求 Windows 10/11、Node.js 18+。
+从源码跑，要求 Windows 10/11、Node.js 18+。
 
 ```bash
 npm install
