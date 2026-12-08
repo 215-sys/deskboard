@@ -12,6 +12,9 @@ tessdata/*.traineddata.gz
 # 发布说明草稿（内容会贴到 GitHub Release，不入库）
 RELEASE-v*.md
 
+# 第三方平台上架文案（含定价策略，不入库）
+docs/market/
+
 # 开发期的临时截图 / 调试输出
 .shots/
 .devuserdata/

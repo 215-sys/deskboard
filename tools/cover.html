@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>cover</title>
+<style>
+  :root {
+    --bg1: #1b1f2a;
+    --bg2: #0d0f14;
+    --ink: #f4f6fb;
+    --dim: #9aa4b8;
+    --accent: #6ea8fe;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    background: radial-gradient(120% 90% at 12% 0%, var(--bg1) 0%, var(--bg2) 62%);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: absolute; inset: -20% -10% auto -10%; height: 70%;
+    background: radial-gradient(closest-side, rgba(110,168,254,.22), transparent 70%);
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  body::after {
+    content: "";
+    position: absolute; right: -12%; bottom: -30%; width: 55%; height: 80%;
+    background: radial-gradient(closest-side, rgba(139,109,255,.18), transparent 72%);
+    pointer-events: none;
+  }
+
+  .wrap { position: relative; width: 100%; height: 100%; display: flex; align-items: center; }
+
+  /* 宽版（1200×675）：左文右图 */
+  body.wide .wrap { flex-direction: row; padding: 0 6% 0 7%; gap: 4.5%; }
+  body.wide .copy { width: 47%; }
+  body.wide .shot { width: 43%; }
+
+  /* 方版（1080×1080）：上文下图 */
+  body.square .wrap { flex-direction: column; justify-content: center; padding: 5% 7% 5%; gap: 3vh; }
+  body.square .copy { width: 100%; text-align: center; }
+  body.square .tag { font-size: 1.85vh; margin-bottom: 1.6vh; justify-content: center; }
+  body.square h1 { font-size: 7vh; }
+  body.square .sub { font-size: 2.4vh; margin-top: 1.4vh; }
+  body.square ul { margin-top: 2.2vh; gap: 1.1vh; display: inline-flex; flex-direction: column; text-align: left; }
+  body.square li { font-size: 1.85vh; }
+  /* 宽高比锁死原图比例，避免 contain 留下黑边或被裁切 */
+  body.square .shot { height: 51vh; width: auto; aspect-ratio: 855 / 1017; }
+  body.square .foot { bottom: 2.6%; }
+
+  .tag {
+    display: inline-flex; align-items: center; gap: .8em;
+    font-size: 2.1vh; letter-spacing: .18em; color: var(--dim);
+    text-transform: uppercase; margin-bottom: 2.2vh;
+  }
+  .dot { width: .55em; height: .55em; border-radius: 50%; background: var(--accent); box-shadow: 0 0 1.2em var(--accent); }
+
+  h1 {
+    font-size: 8.2vh; line-height: 1.02; letter-spacing: -.02em; font-weight: 800;
+    background: linear-gradient(96deg, #ffffff 18%, #a9c4ff 82%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .sub {
+    margin-top: 1.9vh; font-size: 2.75vh; line-height: 1.48; color: #cfd6e6; font-weight: 400;
+  }
+  .sub em { font-style: normal; color: var(--ink); font-weight: 600; }
+
+  ul { margin-top: 3.4vh; list-style: none; display: grid; gap: 1.5vh; }
+  li { display: flex; gap: .75em; font-size: 2.05vh; color: var(--dim); line-height: 1.5; align-items: flex-start; }
+  li i {
+    flex: none; width: .42em; height: .42em; border-radius: 50%;
+    background: var(--accent); margin-top: .55em; opacity: .9;
+  }
+  li b { color: #e8edf8; font-weight: 600; }
+
+  .shot { position: relative; display: flex; align-items: center; justify-content: center; }
+  .shot img {
+    max-width: 100%; max-height: 78vh;
+    border-radius: 1.6vh; object-fit: contain; object-position: top;
+    box-shadow: 0 3.5vh 7vh rgba(0,0,0,.55), 0 0 0 .18vh rgba(255,255,255,.1);
+    filter: saturate(1.02);
+  }
+  body.wide .shot img { width: 100%; height: auto; }
+  body.square .shot img { width: 100%; height: 100%; }
+
+  .foot {
+    position: absolute; left: 7%; bottom: 4.4%;
+    font-size: 1.75vh; color: #6d7688; letter-spacing: .04em;
+  }
+  body.square .foot { left: 0; right: 0; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="copy">
+      <div class="tag"><span class="dot"></span>Windows · 单文件免安装</div>
+      <h1>DeskBoard</h1>
+      <p class="sub">一块<em>贴在桌面上</em>的白板<br />随手扔笔记、图片、文件夹</p>
+      <ul>
+        <li><i></i><span>拖进来就成块，<b>双击直接打开</b></span></li>
+        <li><i></i><span>截图框选，<b>文字离线提取</b></span></li>
+        <li><i></i><span>鼠标离开，<b>自动收到屏幕顶端</b></span></li>
+      </ul>
+    </div>
+    <div class="shot">
+      <img id="shot" src="../docs/screenshots/board-light.png" alt="DeskBoard" />
+    </div>
+  </div>
+  <div class="foot">github.com/215-sys/deskboard</div>
+
+<script>
+  document.body.classList.add(innerWidth > innerHeight ? 'wide' : 'square');
+</script>
+</body>
+</html>
